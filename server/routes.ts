@@ -46,7 +46,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const system = systemPrompts[type] || systemPrompts.email;
 
       const response = await openai.chat.completions.create({
-        model: "gpt-5.1",
+        model: "gpt-4o-mini",
         messages: [
           { role: "system", content: system },
           { role: "user", content: prompt },
