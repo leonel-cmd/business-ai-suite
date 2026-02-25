@@ -13,6 +13,11 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
+// ✅ Health check route (IMPORTANT pour Render)
+app.get("/", (req, res) => {
+  res.status(200).send("API is running 🚀");
+});
+
 app.post("/chat", async (req, res) => {
   try {
     const { message } = req.body;
