@@ -14,9 +14,6 @@ const openai = new OpenAI({
 });
 
 // ✅ Health check route (IMPORTANT pour Render)
-app.get("/", (req, res) => {
-  res.status(200).send("API is running 🚀");
-});
 
 app.post("/chat", async (req, res) => {
   try {
@@ -36,9 +33,10 @@ app.post("/chat", async (req, res) => {
     res.status(500).json({ error: "Erreur serveur" });
   }
 });
-
-const PORT = process.env.PORT || 3000;
-
+const PORT = process.env.PORT;
+app.get("/", (req, res) => {
+  res.status(200).send("SmartbizAI API is running 🚀");
+});
 app.listen(PORT, () => {
   console.log("Server running on port " + PORT);
 });
